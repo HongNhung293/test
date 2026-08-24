@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07142f">
+  <meta name="description" content="AI Trainer – game giáo dục tương tác giúp học sinh khám phá cách AI học từ dữ liệu.">
+  <title>AI Trainer – Dạy Robot Biết Suy Nghĩ</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="lab-background" aria-hidden="true">
+    <span class="orb orb-one"></span>
+    <span class="orb orb-two"></span>
+    <span class="grid-floor"></span>
+  </div>
+
+  <button class="sound-toggle icon-button" id="sound-toggle" type="button" aria-label="Tắt âm thanh" aria-pressed="true">🔊</button>
+
+  <main id="app">
+    <section class="screen home-screen active" id="home-screen" aria-labelledby="home-title">
+      <div class="home-copy">
+        <div class="eyebrow"><span class="status-dot"></span> PHÒNG LAB ĐÃ SẴN SÀNG</div>
+        <h1 id="home-title"><span>AI</span> TRAINER</h1>
+        <p class="hero-subtitle">Dạy robot. Khám phá AI.<br><strong>Đánh lừa máy móc.</strong></p>
+        <p class="hero-note">5 nhiệm vụ tương tác để hiểu AI học và mắc lỗi như thế nào.</p>
+        <div class="home-actions">
+          <button class="button button-primary button-large" id="start-button" type="button">BẮT ĐẦU <span aria-hidden="true">→</span></button>
+          <button class="button button-secondary button-large" id="continue-button" type="button">TIẾP TỤC</button>
+          <button class="text-button" id="about-button" type="button">AI LÀ GÌ? <span aria-hidden="true">ⓘ</span></button>
+        </div>
+      </div>
+
+      <div class="hero-robot-wrap">
+        <div class="scan-ring ring-one"></div>
+        <div class="scan-ring ring-two"></div>
+        <div class="floating-chip chip-a">DATA</div>
+        <div class="floating-chip chip-b">01</div>
+        <div class="floating-chip chip-c">AI</div>
+        <div class="robot robot-xl happy" aria-label="Robot AI đang vui">
+          <div class="robot-antenna"><i></i></div>
+          <div class="robot-head">
+            <div class="robot-ear left"></div><div class="robot-ear right"></div>
+            <div class="robot-face"><span class="eye left"></span><span class="eye right"></span><span class="mouth"></span></div>
+          </div>
+          <div class="robot-neck"></div>
+          <div class="robot-body"><span class="robot-core">AI</span><i class="body-light one"></i><i class="body-light two"></i></div>
+        </div>
+        <div class="speech-bubble hero-speech">Xin chào, Trainer!<br><strong>Dạy mình nhé?</strong></div>
+      </div>
+
+      <div class="home-feature-strip" aria-label="Nội dung game">
+        <span>🧩 5 NHIỆM VỤ</span><span>⚡ HỌC QUA CHƠI</span><span>🏆 TRỞ THÀNH AI MASTER</span>
+      </div>
+    </section>
+
+    <section class="screen map-screen" id="map-screen" aria-labelledby="map-title">
+      <header class="simple-header">
+        <button class="icon-button back-home" type="button" aria-label="Về trang chủ">←</button>
+        <div>
+          <span class="eyebrow">HÀNH TRÌNH AI TRAINER</span>
+          <h2 id="map-title">Chọn nhiệm vụ</h2>
+        </div>
+        <div class="player-summary">
+          <span title="Người chơi">👤 <b id="map-player">Trainer</b></span>
+          <span title="Điểm">🏅 <b id="map-score">0</b></span>
+          <span title="Tổng số sao">⭐ <b id="map-stars">0</b>/15</span>
+          <span class="rank-pill" id="map-rank">Data Rookie</span>
+        </div>
+      </header>
+      <div class="map-progress-wrap">
+        <div class="map-progress-copy"><span>TIẾN TRÌNH</span><b id="map-progress-text">0/5 nhiệm vụ</b></div>
+        <div class="progress-track"><span id="map-progress-bar"></span></div>
+      </div>
+      <div class="level-path" id="level-path"></div>
+      <button class="button button-secondary reset-button" id="reset-button" type="button">↻ RESTART GAME</button>
+    </section>
+
+    <section class="screen game-screen" id="game-screen" aria-labelledby="level-title">
+      <header class="game-header">
+        <button class="icon-button" id="back-map-button" type="button" aria-label="Về bản đồ">←</button>
+        <div class="level-heading">
+          <span class="level-kicker" id="level-kicker">NHIỆM VỤ 1 / 5</span>
+          <h2 id="level-title">Robot chưa biết gì!</h2>
+        </div>
+        <div class="game-stats">
+          <span class="player-chip">👤 <b id="game-player">Trainer</b></span>
+          <span>🏅 <b id="game-score">0</b></span>
+          <span>⭐ <b id="game-stars">0</b></span>
+          <span class="xp-pill"><b id="game-xp">0</b> XP</span>
+        </div>
+        <button class="icon-button restart-game-button" id="restart-game-button" type="button" aria-label="Restart game" title="Restart game">↻</button>
+        <div class="header-progress"><span id="header-progress-bar"></span></div>
+      </header>
+
+      <div class="tutorial-tip" id="tutorial-tip" role="status">
+        <span>💡</span><p id="tutorial-text"></p><button type="button" aria-label="Đóng hướng dẫn">×</button>
+      </div>
+
+      <div class="game-layout">
+        <section class="lab-panel data-panel" aria-labelledby="data-panel-title">
+          <div class="panel-label"><span class="panel-icon">▦</span><div><small>KHU VỰC 01</small><h3 id="data-panel-title">TRAINING DATA</h3></div></div>
+          <div id="training-area"></div>
+        </section>
+
+        <section class="robot-station" aria-label="Robot AI">
+          <div class="station-label">AI ROBOT</div>
+          <div class="speech-bubble" id="robot-speech">Cho mình dữ liệu để bắt đầu nhé!</div>
+          <div class="robot-stage">
+            <span class="data-orbit orbit-a"></span><span class="data-orbit orbit-b"></span><span class="data-orbit orbit-c"></span>
+            <div class="robot robot-game idle" id="game-robot" aria-label="Robot AI">
+              <div class="robot-antenna"><i></i></div>
+              <div class="robot-head">
+                <div class="robot-ear left"></div><div class="robot-ear right"></div>
+                <div class="robot-face"><span class="eye left"></span><span class="eye right"></span><span class="mouth"></span></div>
+              </div>
+              <div class="robot-neck"></div>
+              <div class="robot-body"><span class="robot-core">AI</span><i class="body-light one"></i><i class="body-light two"></i></div>
+            </div>
+          </div>
+          <div class="ai-status"><span></span><b id="ai-status-text">CHỜ DỮ LIỆU</b></div>
+          <div id="robot-actions"></div>
+        </section>
+
+        <section class="lab-panel prediction-panel" aria-labelledby="prediction-panel-title">
+          <div class="panel-label"><span class="panel-icon">⌁</span><div><small>KHU VỰC 02</small><h3 id="prediction-panel-title">AI PREDICTION</h3></div></div>
+          <div id="prediction-area"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="screen finale-screen" id="finale-screen" aria-labelledby="finale-title">
+      <div class="finale-card">
+        <div class="trophy" aria-hidden="true">🏆</div>
+        <span class="eyebrow">MISSION COMPLETE</span>
+        <h2 id="finale-title">AI TRAINER COMPLETE!</h2>
+        <p>Bạn đã trở thành</p>
+        <div class="master-title">RESPONSIBLE AI MASTER</div>
+        <div class="final-stats" id="final-stats"></div>
+        <div class="learning-recap">
+          <h3>5 điều bạn đã mở khóa</h3>
+          <ol>
+            <li><span>1</span>AI học từ dữ liệu và nhãn.</li>
+            <li><span>2</span>Dữ liệu tốt giúp AI dự đoán tốt hơn.</li>
+            <li><span>3</span>AI tìm pattern và vẫn có thể mắc lỗi.</li>
+            <li><span>4</span>Dữ liệu thiên lệch có thể làm AI thiên lệch.</li>
+            <li><span>5</span>Con người cần kiểm tra và chịu trách nhiệm.</li>
+          </ol>
+        </div>
+        <div class="final-actions">
+          <button class="button button-primary" id="final-map-button" type="button">XEM BẢN ĐỒ</button>
+          <button class="button button-secondary" id="replay-hack-button" type="button">THỬ HACK AI</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Đóng">×</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+  <div class="sr-only" id="live-region" aria-live="polite"></div>
+
+  <script src="js/levels.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
